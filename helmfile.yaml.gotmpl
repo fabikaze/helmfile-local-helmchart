@@ -1,0 +1,18 @@
+repositories:
+  - name: karpenter
+    url: public.ecr.aws/karpenter
+    oci: true
+
+releases:
+- name: karpenter-crd
+  chart: karpenter/karpenter-crd
+  version: 1.9.0
+  namespace: default
+  wait: true
+  values:
+    - webhook:
+        serviceNamespace: default
+
+- name: custom-resources
+  chart: ./customresources
+  namespace: default
